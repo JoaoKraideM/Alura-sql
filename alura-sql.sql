@@ -64,3 +64,44 @@ SELECT id_cliente, Pontuacao,  Fonte
 FROM TabelaClientes
 WHERE NOT (Pontuacao > 700)
 
+SELECT UPPER(Nome) AS NomeMaiusculo
+FROM TabelaClientes
+
+SELECT LOWER(Nome) AS NomeMinusculo
+FROM TabelaClientes
+
+SELECT 
+CONCAT(SUBSTRING(Nome,1,3), SUBSTRING(CPF, 1, 3)) AS Identificador
+FROM TabelaClientes
+
+SELECT Nome, LEN(Nome) AS Comprimento
+FROM TabelaClientes
+
+SELECT CONCAT(Nome," - ", Cargo) AS Nome_Completo_Cargo
+FROM TabelaClientes
+
+SELECT REPLACE(NomeDepartamento, 'Recursos Humanos', 'RH') AS Nome_Atualizado
+FROM TabelaClientes
+
+SELECT CONCAT(Tipo," - ", Status, " - $", Valor) AS DescricaoEmprestimo
+FROM TabelaClientes
+
+"""
+SELECT LTRIM(RTRIM(Tipo)) + ' - ' + CAST(Status AS NVARCHAR) + ' - $' + CAST(Valor AS NVARCHAR) AS DescricaoEmprestimo
+FROM TabelaEmprestimo; <- Exercicio em SQL Server
+"""
+
+SELECT id_pagamento, CONCAT(SUBSTRING(Status, 1, 3), id_pagamento) AS IdentificadorPagamento
+FROM TabelaClientes 
+
+"""
+SELECT id_pagamento,
+SUBSTRING(Status, 1, 3) + id_pagamento AS IdentificadorPagamento
+FROM TabelaPagamentos; <- Exercicio em SQL Server
+"""
+
+SELECT id_score, Fonte, UPPER(REPLACE(REPLACE(Fonte,'Boa Vista','BOA'), 'Serasa', 'SER')) AS FonteAbreviada
+FROM TabelaClientes
+
+SELECT id_emprestimo, LTRIM(RTRIM(Tipo)) 
+FROM TabelaClientes 
